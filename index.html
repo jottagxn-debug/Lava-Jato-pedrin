@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spa Automotivo do Pedrin — Santa Luzia, MG</title>
+  <meta name="description" content="Spa Automotivo e Lava Jato do Pedrin na Rua Azulão, 29, Duquesa I, Santa Luzia. Pacotes mensais, serviços automotivos e atendimento mediante agendamento prévio." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --asfalto: #0B0D10;
+      --chapa: #13161B;
+      --chapa-elevada: #1A1F27;
+      --ouro: #E8AE14;
+      --ouro-forte: #C89206;
+      --sinal: #C92A1D;
+      --branco: #F5F6F8;
+      --cinza: #A7B0BE;
+      --linha: rgba(245, 246, 248, 0.12);
+      --linha-ouro: rgba(232, 174, 20, 0.34);
+
+      --fonte-display: 'Barlow Condensed', Impact, sans-serif;
+      --fonte-texto: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --fonte-mono: 'JetBrains Mono', monospace;
+
+      --raio: 4px;
+      --largura-max: 1140px;
+      --facil: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--asfalto);
+      color: var(--branco);
+      font-family: var(--fonte-texto);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      overflow-x: clip;
+      background-color: var(--asfalto);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    :focus-visible {
+      outline: 2px solid var(--ouro);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--largura-max);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Barra fina de progresso de leitura no topo */
+    .scroll-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      z-index: 70;
+      background: rgba(255, 255, 255, 0.05);
+      pointer-events: none;
+    }
+
+    .scroll-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--ouro);
+      transition: width 0.08s linear;
+    }
+
+    /* Faixa de demonstração */
+    .demo-strip {
+      background-color: var(--sinal);
+      color: #FFF;
+      font-family: var(--fonte-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-align: center;
+      padding: 7px 14px;
+    }
+
+    /* Cabeçalho */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: rgba(11, 13, 16, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--linha);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 64px;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--ouro);
+      background-color: var(--chapa-elevada);
+    }
+
+    .brand-name {
+      font-family: var(--fonte-display);
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      line-height: 1;
+      color: var(--branco);
+    }
+
+    .brand-sub {
+      display: block;
+      font-family: var(--fonte-mono);
+      font-size: 0.7rem;
+      color: var(--ouro);
+      margin-top: 2px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-family: var(--fonte-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .nav a.hide-sm { display: none; }
+    @media (min-width: 720px) {
+      .nav a.hide-sm {
+        display: inline-block;
+        color: var(--cinza);
+        position: relative;
+        padding: 4px 0;
+        transition: color 0.2s var(--facil);
+      }
+      .nav a.hide-sm::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 1.5px;
+        background: var(--ouro);
+        transform: scaleX(0);
+        transform-origin: right;
+        transition: transform 0.25s var(--facil);
+      }
+      .nav a.hide-sm:hover { color: var(--branco); }
+      .nav a.hide-sm:hover::after {
+        transform: scaleX(1);
+        transform-origin: left;
+      }
+    }
+
+    /* Botões */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--fonte-mono);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-radius: var(--raio);
+      transition: transform 0.16s var(--facil), background-color 0.16s var(--facil), border-color 0.16s var(--facil);
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background-color: var(--ouro);
+      color: #0B0D10;
+      font-size: 0.8rem;
+      padding: 15px 22px;
+      box-shadow: 0 8px 24px rgba(232, 174, 20, 0.14);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--ouro-forte);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary--sm {
+      padding: 9px 14px;
+      font-size: 0.72rem;
+      box-shadow: none;
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--linha);
+      background-color: rgba(255, 255, 255, 0.02);
+      color: var(--branco);
+      font-size: 0.78rem;
+      padding: 14px 18px;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--ouro);
+      color: var(--ouro);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 44px 0 56px;
+      border-bottom: 1px solid var(--linha);
+      background:
+        linear-gradient(180deg, rgba(232, 174, 20, 0.04) 0%, rgba(11, 13, 16, 0) 65%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .hero { padding: 62px 0 72px; }
+      .hero-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 44px;
+      }
+    }
+
+    .eyebrow {
+      font-family: var(--fonte-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ouro);
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-family: var(--fonte-display);
+      font-size: clamp(3.1rem, 9.5vw, 5.4rem);
+      font-weight: 800;
+      line-height: 0.92;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero-title span {
+      display: block;
+      color: var(--ouro);
+    }
+
+    .hero-desc {
+      color: var(--cinza);
+      font-size: 1rem;
+      line-height: 1.6;
+      max-width: 52ch;
+      margin-bottom: 18px;
+    }
+
+    .appointment-notice {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background-color: var(--chapa);
+      border: 1px solid var(--linha);
+      border-left: 3px solid var(--ouro);
+      padding: 11px 14px;
+      border-radius: var(--raio);
+      font-family: var(--fonte-mono);
+      font-size: 0.75rem;
+      color: var(--branco);
+      margin-bottom: 24px;
+    }
+
+    .appointment-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ouro);
+      flex-shrink: 0;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @media (min-width: 540px) {
+      .hero-cta { flex-direction: row; align-items: center; }
+    }
+
+    .hero-meta {
+      margin-top: 20px;
+      font-family: var(--fonte-mono);
+      font-size: 0.74rem;
+      color: var(--cinza);
+    }
+
+    .hero-visual {
+      background-color: var(--chapa);
+      border: 1px solid var(--linha-ouro);
+      border-radius: var(--raio);
+      overflow: hidden;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-visual img {
+      width: 100%;
+      aspect-ratio: 16 / 11;
+      object-fit: cover;
+      transition: transform 0.55s var(--facil);
+    }
+
+    .hero-visual:hover img { transform: scale(1.02); }
+
+    .hero-visual-bar {
+      padding: 13px 16px;
+      background-color: var(--chapa-elevada);
+      border-top: 1px solid var(--linha);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--fonte-mono);
+      font-size: 0.73rem;
+    }
+
+    .hero-visual-bar strong { color: var(--ouro); }
+
+    /* Seções */
+    .section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--linha);
+    }
+
+    .sec-head {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-bottom: 14px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--linha);
+    }
+
+    @media (min-width: 740px) {
+      .sec-head {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .sec-title {
+      font-family: var(--fonte-display);
+      font-size: clamp(2.2rem, 5.5vw, 3.2rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 0.96;
+    }
+
+    .sec-sub {
+      font-family: var(--fonte-mono);
+      font-size: 0.75rem;
+      color: var(--cinza);
+    }
+
+    /* Pacotes mensais */
+    .packages-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-bottom: 42px;
+    }
+
+    @media (min-width: 760px) {
+      .packages-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .pkg-card {
+      background-color: var(--chapa);
+      border: 1px solid var(--linha);
+      border-top: 3px solid var(--ouro);
+      border-radius: var(--raio);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: transform 0.25s var(--facil), border-color 0.25s var(--facil);
+    }
+
+    .pkg-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--linha-ouro);
+    }
+
+    .pkg-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--linha);
+    }
+
+    .pkg-name {
+      font-family: var(--fonte-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.05;
+    }
+
+    .pkg-price {
+      font-family: var(--fonte-mono);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--ouro);
+      white-space: nowrap;
+    }
+
+    .pkg-desc {
+      font-size: 0.9rem;
+      color: var(--cinza);
+      margin-top: 10px;
+    }
+
+    /* Tabela de serviços */
+    .srv-board {
+      background-color: var(--chapa);
+      border: 1px solid var(--linha);
+      border-radius: var(--raio);
+      overflow: hidden;
+    }
+
+    .srv-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--linha);
+      transition: background-color 0.18s var(--facil);
+    }
+
+    .srv-row:last-child { border-bottom: none; }
+    .srv-row:hover { background-color: var(--chapa-elevada); }
+
+    @media (min-width: 700px) {
+      .srv-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .srv-name { font-weight: 700; font-size: 1rem; }
+
+    .srv-tag {
+      font-family: var(--fonte-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--ouro);
+      background-color: rgba(232, 174, 20, 0.11);
+      padding: 2px 8px;
+      border-radius: var(--raio);
+      margin-left: 8px;
+    }
+
+    .srv-desc { font-size: 0.86rem; color: var(--cinza); margin-top: 3px; }
+
+    .srv-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .srv-price {
+      font-family: var(--fonte-mono);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ouro);
+      white-space: nowrap;
+    }
+
+    /* Galeria com lightbox */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 980px) {
+      .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .photo-card {
+      background-color: var(--chapa);
+      border: 1px solid var(--linha);
+      border-radius: var(--raio);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s var(--facil), border-color 0.25s var(--facil);
+    }
+
+    .photo-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--linha-ouro);
+    }
+
+    .photo-trigger {
+      display: block;
+      width: 100%;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      background-color: var(--chapa-elevada);
+    }
+
+    .photo-trigger img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s var(--facil);
+    }
+
+    .photo-card:hover .photo-trigger img { transform: scale(1.04); }
+
+    .photo-body {
+      padding: 15px 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .photo-kicker {
+      font-family: var(--fonte-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--ouro);
+    }
+
+    .photo-title { font-weight: 700; font-size: 0.98rem; }
+    .photo-caption { font-size: 0.82rem; color: var(--cinza); line-height: 1.45; }
+
+    /* Agendamento WhatsApp */
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    @media (min-width: 880px) {
+      .booking-grid { grid-template-columns: 1.2fr 0.8fr; align-items: start; }
+    }
+
+    .step { margin-bottom: 22px; }
+
+    .step-label {
+      display: block;
+      font-family: var(--fonte-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ouro);
+      margin-bottom: 10px;
+    }
+
+    .chips { display: grid; grid-template-columns: 1fr; gap: 9px; }
+    @media (min-width: 560px) {
+      .chips--2 { grid-template-columns: repeat(2, 1fr); }
+      .chips--3 { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .chip {
+      text-align: left;
+      padding: 12px 14px;
+      background-color: var(--chapa);
+      border: 1px solid var(--linha);
+      color: var(--branco);
+      border-radius: var(--raio);
+      font-size: 0.86rem;
+      transition: border-color 0.16s var(--facil), background-color 0.16s var(--facil);
+    }
+
+    .chip:hover { border-color: var(--linha-ouro); }
+
+    .chip[aria-pressed="true"] {
+      background-color: var(--ouro);
+      color: #0B0D10;
+      border-color: var(--ouro);
+      font-weight: 700;
+    }
+
+    .input {
+      width: 100%;
+      padding: 12px 14px;
+      background-color: var(--chapa);
+      border: 1px solid var(--linha);
+      color: var(--branco);
+      border-radius: var(--raio);
+      font-family: var(--fonte-texto);
+      font-size: 0.94rem;
+    }
+
+    .ticket {
+      background-color: var(--chapa);
+      border: 1px solid var(--linha-ouro);
+      border-radius: var(--raio);
+      padding: 22px;
+    }
+
+    .ticket-title {
+      font-family: var(--fonte-display);
+      font-size: 1.5rem;
+      text-transform: uppercase;
+      color: var(--ouro);
+      margin-bottom: 6px;
+    }
+
+    .ticket-sub { font-size: 0.9rem; font-weight: 600; margin-bottom: 12px; }
+
+    .msg-box {
+      background-color: var(--asfalto);
+      border-left: 3px solid var(--ouro);
+      padding: 12px 14px;
+      font-family: var(--fonte-mono);
+      font-size: 0.74rem;
+      line-height: 1.5;
+      white-space: pre-line;
+      margin-bottom: 16px;
+      border-radius: 0 var(--raio) var(--raio) 0;
+    }
+
+    .disclaimer {
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--cinza);
+      line-height: 1.45;
+    }
+
+    /* Localização */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (min-width: 820px) {
+      .info-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
+    }
+
+    .hours-list {
+      list-style: none;
+      background-color: var(--chapa);
+      border: 1px solid var(--linha);
+      border-radius: var(--raio);
+      padding: 6px 18px;
+      font-family: var(--fonte-mono);
+      font-size: 0.82rem;
+    }
+
+    .hours-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--linha);
+    }
+
+    .hours-list li:last-child { border-bottom: none; }
+
+    .loc-box {
+      background-color: var(--chapa);
+      border: 1px solid var(--linha);
+      border-radius: var(--raio);
+      padding: 20px;
+    }
+
+    /* Rodapé */
+    .footer {
+      padding: 28px 0;
+      font-family: var(--fonte-mono);
+      font-size: 0.74rem;
+      color: var(--cinza);
+    }
+
+    /* Revelação suave ao rolar */
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.55s var(--facil), transform 0.55s var(--facil);
+    }
+
+    [data-reveal].is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Lightbox simples */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(7, 9, 12, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox.is-open { display: flex; }
+
+    .lightbox-panel {
+      max-width: 780px;
+      width: 100%;
+      background: var(--chapa);
+      border: 1px solid var(--linha-ouro);
+      border-radius: var(--raio);
+      overflow: hidden;
+    }
+
+    .lightbox-panel img {
+      width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      background: #060709;
+    }
+
+    .lightbox-foot {
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--fonte-mono);
+      font-size: 0.78rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      [data-reveal] {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .btn, .photo-trigger img, .pkg-card, .photo-card, .hero-visual img {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="scroll-track" aria-hidden="true">
+    <div class="scroll-fill" id="scroll-fill"></div>
+  </div>
+
+  <div class="demo-strip">
+    PÁGINA DE DEMONSTRAÇÃO — SPA AUTOMOTIVO DO PEDRIN · ATENDIMENTO MEDIANTE AGENDAMENTO PRÉVIO
+  </div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#topo" class="brand">
+        <img src="./img-pedrin/logo-pedrin.jpg" alt="Logo Spa Automotivo do Pedrin" class="brand-avatar" />
+        <div>
+          <span class="brand-name">Spa Automotivo do Pedrin</span>
+          <span class="brand-sub">@pedrinlavajato_ · Duquesa I</span>
+        </div>
+      </a>
+
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="#pacotes" class="hide-sm">Pacotes</a>
+        <a href="#servicos" class="hide-sm">Serviços</a>
+        <a href="#fotos" class="hide-sm">Fotos</a>
+        <a href="#local" class="hide-sm">Local</a>
+        <a href="#agendar" class="btn btn-primary btn-primary--sm">Agendar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="topo">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Santa Luzia - MG · Rua Azulão, 29</p>
+          <h1 class="hero-title">
+            SPA AUTOMOTIVO
+            <span>DO PEDRIN</span>
+          </h1>
+          <p class="hero-desc">
+            Lavagem detalhada, pacotes mensais para carro pequeno e atendimento para carros, motos, vans, ônibus, caminhões e carretas.
+          </p>
+
+          <div class="appointment-notice">
+            <span class="appointment-dot" aria-hidden="true"></span>
+            <span>Atendimento mediante agendamento prévio — horário confirmado no WhatsApp.</span>
+          </div>
+
+          <div class="hero-cta">
+            <a href="#agendar" class="btn btn-primary">Solicitar Agendamento no WhatsApp</a>
+            <a href="#pacotes" class="btn btn-secondary">Ver Pacotes e Serviços</a>
+          </div>
+
+          <p class="hero-meta">WhatsApp: (31) 97354-1570 · Instagram: @pedrinlavajato_</p>
+        </div>
+
+        <div class="hero-visual">
+          <img src="./img-pedrin/servicos-frotas.png" alt="Spa Automotivo Lava Jato do Pedrin — Serviços e frotas" />
+          <div class="hero-visual-bar">
+            <span><strong>Duquesa I</strong> · Santa Luzia, MG</span>
+            <span>Agendamento prévio</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pacotes">
+      <div class="container">
+        <div class="sec-head" data-reveal>
+          <div>
+            <p class="eyebrow">Carro Pequeno · 4 Lavagens por Mês</p>
+            <h2 class="sec-title">Pacotes Mensais</h2>
+          </div>
+          <p class="sec-sub">1 lavagem por semana · Agendamento prévio</p>
+        </div>
+
+        <div class="packages-grid" id="packages-grid"></div>
+
+        <div class="sec-head" id="servicos" data-reveal>
+          <div>
+            <p class="eyebrow">Serviços &amp; Categorias</p>
+            <h2 class="sec-title">Serviços e Veículos Atendidos</h2>
+          </div>
+          <p class="sec-sub">Clique em um serviço para preencher a mensagem</p>
+        </div>
+
+        <div class="srv-board" id="srv-board" data-reveal></div>
+      </div>
+    </section>
+
+    <section class="section" id="fotos">
+      <div class="container">
+        <div class="sec-head" data-reveal>
+          <div>
+            <p class="eyebrow">Registro Visual</p>
+            <h2 class="sec-title">Fotos e Artes da Casa</h2>
+          </div>
+          <p class="sec-sub">Clique em qualquer imagem para ampliar</p>
+        </div>
+
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="agendar">
+      <div class="container">
+        <div class="sec-head" data-reveal>
+          <div>
+            <p class="eyebrow">Agendamento Prévio</p>
+            <h2 class="sec-title">Montar Mensagem no WhatsApp</h2>
+          </div>
+          <p class="sec-sub">Sujeito à confirmação de horário</p>
+        </div>
+
+        <div class="booking-grid" data-reveal>
+          <div>
+            <div class="step">
+              <span class="step-label">1. Escolha o pacote ou serviço</span>
+              <div class="chips chips--2" id="step-opts"></div>
+            </div>
+
+            <div class="step">
+              <span class="step-label">2. Turno desejado</span>
+              <div class="chips chips--3" id="step-turnos"></div>
+            </div>
+
+            <div class="step">
+              <label class="step-label" for="cliente-veiculo">3. Seu nome e veículo (opcional)</label>
+              <input id="cliente-veiculo" type="text" class="input" placeholder="Ex.: Rafael — Gol / Moto / Van" />
+            </div>
+          </div>
+
+          <aside class="ticket" aria-live="polite">
+            <h3 class="ticket-title">Solicitação</h3>
+            <p class="ticket-sub" id="resumo-linha"></p>
+            <div class="msg-box" id="wa-preview"></div>
+            <button type="button" class="btn btn-primary" id="btn-wa" style="width:100%;">
+              Abrir WhatsApp com Mensagem Pronta
+            </button>
+            <p class="disclaimer">
+              <strong>Atenção:</strong> O atendimento ocorre mediante <strong>agendamento prévio</strong>. A disponibilidade e o horário final dependem da confirmação no WhatsApp.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="local">
+      <div class="container">
+        <div class="sec-head" data-reveal>
+          <div>
+            <p class="eyebrow">Localização &amp; Horário</p>
+            <h2 class="sec-title">Onde Fica</h2>
+          </div>
+          <p class="sec-sub">WhatsApp: (31) 97354-1570</p>
+        </div>
+
+        <div class="info-grid" data-reveal>
+          <div>
+            <ul class="hours-list" id="hours-list"></ul>
+            <p class="disclaimer">* Horário de funcionamento genérico demonstrativo. Atendimento mediante agendamento prévio.</p>
+          </div>
+
+          <div class="loc-box">
+            <p style="font-weight:700; font-size:1rem; margin-bottom:6px;">Rua Azulão, 29 — Duquesa I, Santa Luzia - MG</p>
+            <p style="font-family:var(--fonte-mono); font-size:0.78rem; color:var(--ouro); margin-bottom:18px;">Instagram: @pedrinlavajato_</p>
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <a href="https://www.google.com/maps/search/?api=1&query=Rua+Azulao+29+Duquesa+I+Santa+Luzia+MG" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-primary--sm">
+                Abrir no Google Maps
+              </a>
+              <a href="https://www.instagram.com/pedrinlavajato_/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding:8px 13px; font-size:0.72rem;">
+                Ver Instagram
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container" style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px;">
+      <span>SPA AUTOMOTIVO DO PEDRIN · @pedrinlavajato_</span>
+      <span>DEMONSTRAÇÃO COMERCIAL · AGENDAMENTO PRÉVIO</span>
+    </div>
+  </footer>
+
+  <!-- Lightbox para ampliar fotos -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visualização ampliada da imagem">
+    <div class="lightbox-panel">
+      <img id="lightbox-img" src="" alt="" />
+      <div class="lightbox-foot">
+        <span id="lightbox-caption"></span>
+        <button type="button" class="btn btn-secondary" id="lightbox-close" style="padding:6px 12px; font-size:0.72rem;">
+          Fechar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const DADOS = {
+        nome: "Spa Automotivo do Pedrin",
+        whatsapp: "5531973541570",
+        pacotes: [
+          {
+            id: "mensal-sem-cera",
+            nome: "Pacote Mensal Geral Simples (Sem Cera)",
+            preco: 200,
+            detalhe: "Carro pequeno · 4 lavagens por mês (1 por semana) · Agendamento prévio"
+          },
+          {
+            id: "mensal-com-cera",
+            nome: "Pacote Mensal Geral Simples (Com Cera)",
+            preco: 320,
+            detalhe: "Carro pequeno · 4 lavagens por mês (1 por semana) · Agendamento prévio"
+          }
+        ],
+        servicos: [
+          { id: "lavagem-simples", nome: "Lavagem Simples", tag: "Carros, Motos e Utilitários", valor: "Sob consulta", desc: "Limpeza externa e interna de rotina." },
+          { id: "lavagem-detalhada", nome: "Lavagem Detalhada", tag: "Detalhamento", valor: "Sob consulta", desc: "Atenção aos detalhes e acabamento final." },
+          { id: "lavagem-bancos", nome: "Lavagem de Bancos", tag: "Estofados", valor: "Sob consulta", desc: "Limpeza voltada para os bancos do veículo." },
+          { id: "motor-chassi", nome: "Motor / Chassi", tag: "Base & Motor", valor: "Sob consulta", desc: "Limpeza técnica de motor e chassi." },
+          { id: "guariba", nome: "Guariba", tag: "Limpeza Reforçada", valor: "Sob consulta", desc: "Limpeza para sujeira mais pesada." },
+          { id: "polimento-tecnico", nome: "Polimento Técnico", tag: "Pintura", valor: "Sob consulta", desc: "Realce de brilho e acabamento da pintura." },
+          { id: "polimento-farois", nome: "Polimento de Faróis", tag: "Faróis", valor: "Sob consulta", desc: "Recuperação do aspecto das lentes dos faróis." },
+          { id: "descontaminacao-pintura", nome: "Descontaminação de Pintura", tag: "Pintura", valor: "Sob consulta", desc: "Remoção de impurezas aderidas à pintura." },
+          { id: "lavagem-moto", nome: "Lavagem de Moto", tag: "Motos", valor: "Sob consulta", desc: "Lavagem dedicada para motocicletas." },
+          { id: "frotas", nome: "Caminhões, Ônibus, Vans e Carretas", tag: "Linha Pesada", valor: "Sob consulta", desc: "Atendimento sob agendamento prévio." }
+        ],
+        galeria: [
+          {
+            src: "./img-pedrin/pacotes-mensais.png",
+            kicker: "Pacotes Mensais",
+            titulo: "Carro Pequeno · R$ 200 (Sem Cera) / R$ 320 (Com Cera)",
+            legenda: "4 lavagens por mês (1 por semana) mediante agendamento prévio."
+          },
+          {
+            src: "./img-pedrin/servicos-frotas.png",
+            kicker: "Serviços e Frotas",
+            titulo: "Carros, Motos, Caminhões, Ônibus, Vans e Carretas",
+            legenda: "Lavagem simples, detalhada, bancos, motor/chassi, guariba, polimentos e descontaminação."
+          },
+          {
+            src: "./img-pedrin/lavagem-moto.png",
+            kicker: "Motos",
+            titulo: "Lavagem de Moto",
+            legenda: "Atendimento dedicado para motocicletas em Santa Luzia."
+          },
+          {
+            src: "./img-pedrin/cliente-gol.jpg",
+            kicker: "Atendimento",
+            titulo: "Feedback de Cliente no Box",
+            legenda: "Registro de serviço e retorno de cliente (@pedrinlavajato_)."
+          },
+          {
+            src: "./img-pedrin/brilho-carro.jpg",
+            kicker: "Acabamento",
+            titulo: "Brilho e Retorno de Cliente",
+            legenda: "Resultado final e avaliação de quem passou pelo atendimento."
+          },
+          {
+            src: "./img-pedrin/endereco-pedrin.jpg",
+            kicker: "Localização",
+            titulo: "Rua Azulão, 29 — Duquesa I, Santa Luzia",
+            legenda: "Endereço de referência do Spa Automotivo do Pedrin."
+          }
+        ],
+        turnos: ["Manhã", "Tarde", "A combinar"],
+        horarios: [
+          { dia: "Segunda a Sexta", hora: "08:00 às 18:00 (Referência)" },
+          { dia: "Sábado", hora: "08:00 às 14:00 (Referência)" },
+          { dia: "Domingo e Feriados", hora: "Agendamento prévio" }
+        ]
+      };
+
+      const brl = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+      const opcoes = [
+        ...DADOS.pacotes.map((p) => ({
+          id: p.id,
+          label: `${p.nome} (${brl(p.preco)})`,
+          msg: `${p.nome} — ${brl(p.preco)}`
+        })),
+        ...DADOS.servicos.map((s) => ({
+          id: s.id,
+          label: `${s.nome} (${s.valor})`,
+          msg: `${s.nome} (${s.valor})`
+        }))
+      ];
+
+      const state = {
+        optId: opcoes[0].id,
+        turno: DADOS.turnos[0],
+        cliente: ""
+      };
+
+      // Pacotes
+      const pkgGrid = document.getElementById("packages-grid");
+      DADOS.pacotes.forEach((p) => {
+        const card = document.createElement("article");
+        card.className = "pkg-card";
+        card.setAttribute("data-reveal", "");
+        card.innerHTML = `
+          <div>
+            <div class="pkg-top">
+              <h3 class="pkg-name">${p.nome}</h3>
+              <span class="pkg-price">${brl(p.preco)}</span>
+            </div>
+            <p class="pkg-desc">${p.detalhe}</p>
+          </div>
+          <div>
+            <button type="button" class="btn btn-primary btn-primary--sm" data-pick="${p.id}">Solicitar Pacote</button>
+          </div>
+        `;
+        pkgGrid.appendChild(card);
+      });
+
+      // Serviços
+      const srvBoard = document.getElementById("srv-board");
+      DADOS.servicos.forEach((s) => {
+        const row = document.createElement("div");
+        row.className = "srv-row";
+        row.innerHTML = `
+          <div>
+            <div><span class="srv-name">${s.nome}</span><span class="srv-tag">${s.tag}</span></div>
+            <p class="srv-desc">${s.desc}</p>
+          </div>
+          <div class="srv-actions">
+            <span class="srv-price">${s.valor}</span>
+            <button type="button" class="btn btn-secondary" style="padding:7px 12px; font-size:0.7rem;" data-pick="${s.id}">Agendar</button>
+          </div>
+        `;
+        srvBoard.appendChild(row);
+      });
+
+      function selecionarItem(id) {
+        state.optId = id;
+        renderChips();
+        renderResumo();
+        document.getElementById("agendar").scrollIntoView({ behavior: "smooth" });
+      }
+
+      pkgGrid.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-pick]");
+        if (b) selecionarItem(b.getAttribute("data-pick"));
+      });
+
+      srvBoard.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-pick]");
+        if (b) selecionarItem(b.getAttribute("data-pick"));
+      });
+
+      // Galeria
+      const galGrid = document.getElementById("gallery-grid");
+      DADOS.galeria.forEach((item, idx) => {
+        const card = document.createElement("article");
+        card.className = "photo-card";
+        card.setAttribute("data-reveal", "");
+        card.innerHTML = `
+          <button type="button" class="photo-trigger" data-zoom="${idx}" aria-label="Ampliar: ${item.titulo}">
+            <img src="${item.src}" alt="${item.titulo}" loading="lazy" />
+          </button>
+          <div class="photo-body">
+            <div>
+              <span class="photo-kicker">${item.kicker}</span>
+              <h3 class="photo-title">${item.titulo}</h3>
+            </div>
+            <p class="photo-caption">${item.legenda}</p>
+          </div>
+        `;
+        galGrid.appendChild(card);
+      });
+
+      // Lightbox
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lightbox-img");
+      const lbCap = document.getElementById("lightbox-caption");
+
+      galGrid.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-zoom]");
+        if (!btn) return;
+        const item = DADOS.galeria[Number(btn.getAttribute("data-zoom"))];
+        if (!item) return;
+        lbImg.src = item.src;
+        lbImg.alt = item.titulo;
+        lbCap.textContent = `${item.titulo} — ${item.legenda}`;
+        lb.classList.add("is-open");
+      });
+
+      document.getElementById("lightbox-close").addEventListener("click", () => {
+        lb.classList.remove("is-open");
+      });
+
+      lb.addEventListener("click", (e) => {
+        if (e.target === lb) lb.classList.remove("is-open");
+      });
+
+      // Horários
+      const hoursList = document.getElementById("hours-list");
+      DADOS.horarios.forEach((h) => {
+        const li = document.createElement("li");
+        li.innerHTML = `<span>${h.dia}</span><strong>${h.hora}</strong>`;
+        hoursList.appendChild(li);
+      });
+
+      // Agendamento
+      const stepOpts = document.getElementById("step-opts");
+      const stepTurnos = document.getElementById("step-turnos");
+      const inputCliente = document.getElementById("cliente-veiculo");
+
+      function renderChips() {
+        stepOpts.innerHTML = opcoes.map((o) => `
+          <button type="button" class="chip" aria-pressed="${state.optId === o.id}" data-opt="${o.id}">${o.label}</button>
+        `).join("");
+
+        stepTurnos.innerHTML = DADOS.turnos.map((t) => `
+          <button type="button" class="chip" aria-pressed="${state.turno === t}" data-turno="${t}">${t}</button>
+        `).join("");
+      }
+
+      stepOpts.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-opt]");
+        if (!b) return;
+        state.optId = b.getAttribute("data-opt");
+        renderChips();
+        renderResumo();
+      });
+
+      stepTurnos.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-turno]");
+        if (!b) return;
+        state.turno = b.getAttribute("data-turno");
+        renderChips();
+        renderResumo();
+      });
+
+      inputCliente.addEventListener("input", (e) => {
+        state.cliente = e.target.value.trim();
+        renderResumo();
+      });
+
+      function buildMsg() {
+        const escolhido = opcoes.find((x) => x.id === state.optId);
+        const linhas = [
+          `Olá, ${DADOS.nome}! Gostaria de solicitar agendamento prévio:`,
+          `• Item: ${escolhido.msg}`,
+          `• Turno: ${state.turno}`
+        ];
+        if (state.cliente) linhas.push(`• Nome / Veículo: ${state.cliente}`);
+        linhas.push(`Aguardo confirmação do horário.`);
+        return linhas.join("\n");
+      }
+
+      function renderResumo() {
+        const escolhido = opcoes.find((x) => x.id === state.optId);
+        document.getElementById("resumo-linha").textContent = `${escolhido.label} · ${state.turno}`;
+        document.getElementById("wa-preview").textContent = buildMsg();
+      }
+
+      document.getElementById("btn-wa").addEventListener("click", () => {
+        const url = `https://wa.me/${DADOS.whatsapp}?text=${encodeURIComponent(buildMsg())}`;
+        window.open(url, "_blank", "noopener,noreferrer");
+      });
+
+      // Barra de progresso no scroll
+      const fillEl = document.getElementById("scroll-fill");
+      window.addEventListener("scroll", () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+        fillEl.style.width = `${pct}%`;
+      }, { passive: true });
+
+      // Revelação suave (respeitando movimento reduzido)
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const revealEls = document.querySelectorAll("[data-reveal]");
+      if (reduceMotion || !("IntersectionObserver" in window)) {
+        revealEls.forEach((el) => el.classList.add("is-visible"));
+      } else {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08 }
+        );
+        revealEls.forEach((el) => io.observe(el));
+      }
+
+      renderChips();
+      renderResumo();
+    })();
+  </script>
+</body>
+</html>
